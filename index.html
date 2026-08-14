@@ -81,11 +81,22 @@ body::before{left:0} body::after{right:0}
 #nav .in{max-width:var(--maxw);margin:0 auto;padding:8px 16px;display:flex;align-items:center;gap:10px}
 #nav .brand{font-family:var(--h-cond);font-weight:700;text-transform:uppercase;font-size:14px;letter-spacing:.02em;white-space:nowrap;flex:0 0 auto}
 #nav .brand b{color:var(--orange)}
-#nav .links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;flex:1;padding:2px 0}
+#nav .links{
+  display:flex;gap:4px;overflow-x:auto;overflow-y:hidden;
+  scrollbar-width:none;-ms-overflow-style:none;
+  flex:1 1 auto;min-width:0;padding:2px 0;
+  -webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;
+  scroll-snap-type:x proximity;
+  /* мягкое затухание у правого края — подсказка, что список прокручивается */
+  -webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 22px),transparent 100%);
+          mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 22px),transparent 100%);
+}
 #nav .links::-webkit-scrollbar{display:none}
 #nav .links a{
+  flex:0 0 auto;                 /* не сжиматься — иначе текст наезжает друг на друга */
   font-size:11.5px;font-weight:700;padding:6px 10px;border-radius:999px;
   white-space:nowrap;text-decoration:none;color:var(--ink-soft);transition:.2s;
+  scroll-snap-align:start;
 }
 #nav .links a:hover,#nav .links a.act{background:var(--sky);color:var(--blue)}
 @media (max-width:640px){ #nav .brand{display:none} }
